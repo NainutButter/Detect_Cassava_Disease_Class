@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8FAF9">
+    <title>Detect Image | Cassava AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="/Home">Cassava AI</a>
+            <ul class="nav-links">
+                <li><a href="/Home">Home</a></li>
+                <li><a href="/Detect" aria-current="page">Detect Image</a></li>
+                <li><a href="/About">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">AI-assisted screening</p>
+            <h1 id="page-title">Check a cassava leaf</h1>
+            <p class="hero-copy">
+                Choose a clear leaf photo to preview it, then run the AI-assisted screening.
+            </p>
+        </section>
+
+        <div class="detect-layout">
+            <section class="card detection-guide" aria-labelledby="guide-title">
+                <span class="section-label">A simple 3-step check</span>
+                <h2 id="guide-title">From photo to insight</h2>
+                <p>For a useful screening result, choose a clear photo with the cassava leaf in focus.</p>
+                <ol class="detect-steps">
+                    <li>
+                        <span class="step-number">1</span>
+                        <span><strong>Choose a photo</strong><small>Use a JPG, PNG, or another image format.</small></span>
+                    </li>
+                    <li>
+                        <span class="step-number">2</span>
+                        <span><strong>Preview your image</strong><small>Check that the leaf is visible and in focus.</small></span>
+                    </li>
+                    <li>
+                        <span class="step-number">3</span>
+                        <span><strong>Run the screening</strong><small>Review the predicted class and guidance.</small></span>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="card upload-card" aria-labelledby="upload-title">
+                <span class="section-label">Image analysis</span>
+                <h2 id="upload-title">Upload a leaf photo</h2>
+                <p>Select an image from your device or drop it in the upload area.</p>
+
+                <form id="detection-form">
+                    <label class="file-input-container upload-zone" id="file-dropzone">
+                        <input type="file" id="file-input" name="file" accept="image/*" aria-label="Choose a cassava leaf image">
+                        <span class="upload-zone-content">
+                            <svg class="upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                <path d="M24 31V8m0 0-8 8m8-8 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 28v8a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="upload-title">Drop your image here</span>
+                            <span class="upload-hint">or browse files on your device</span>
+                            <span class="button browse-button">Choose an image</span>
+                            <span id="file-name">JPG, PNG, WEBP and other image formats</span>
+                        </span>
+                    </label>
+
+                    <div class="selected-preview" id="selected-preview" hidden>
+                        <img id="preview-image" alt="Preview of the selected cassava leaf image">
+                        <div>
+                            <strong>Image ready</strong>
+                            <span id="selected-file-name"></span>
+                        </div>
+                    </div>
+
+                    <button class="button analyze-button" id="detect-button" type="submit" disabled>
+                        Analyze image
+                    </button>
+                    <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <section id="result" aria-labelledby="result-title" hidden>
+                    <h2 id="result-title">Screening result</h2>
+                    <img id="output" alt="Cassava image with model detection annotations">
+                    <div id="labels" aria-live="polite"></div>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><a class="brand" href="/Home">Cassava AI</a><p>Clearer cassava leaf insights for learning and field screening.</p></div>
+            <div class="footer-column"><h2>Explore</h2><a href="/Home">Home</a><a href="/About">About the project</a><a href="/Detect">AI screening</a></div>
+            <div class="footer-column"><h2>Field guides</h2><a href="/Healthy">Healthy</a><a href="/CBSD">CBSD</a><a href="/CGM">CGM</a><a href="/CMD">CMD</a><a href="/CBB">CBB</a></div>
+            <div class="footer-column footer-action"><h2>Have a leaf photo?</h2><p>Try the AI-assisted screening flow.</p><a class="footer-cta" href="/Detect">Detect an image <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="footer-bottom"><span>© Cassava AI</span><span>EN · TH</span></div>
+    </footer>
+
+    <script>
+        const detectionForm = document.getElementById('detection-form');
+        const fileInput = document.getElementById('file-input');
+        const fileDropzone = document.getElementById('file-dropzone');
+        const fileNameDisplay = document.getElementById('file-name');
+        const selectedPreview = document.getElementById('selected-preview');
+        const previewImage = document.getElementById('preview-image');
+        const selectedFileName = document.getElementById('selected-file-name');
+        const detectButton = document.getElementById('detect-button');
+        const uploadStatus = document.getElementById('upload-status');
+        const resultSection = document.getElementById('result');
+        const outputImage = document.getElementById('output');
+        const labels = document.getElementById('labels');
+        let selectedFile = null;
+        let previewUrl = null;
+
+        function setStatus(message, state = '') {
+            uploadStatus.textContent = message;
+            uploadStatus.className = `upload-status${state ? ` is-${state}` : ''}`;
+        }
+
+        function clearResult() {
+            resultSection.hidden = true;
+            outputImage.removeAttribute('src');
+            labels.replaceChildren();
+        }
+
+        function chooseFile(file) {
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            clearResult();
+            selectedFile = null;
+            detectButton.disabled = true;
+
+            if (!file) {
+                selectedPreview.hidden = true;
+                fileNameDisplay.textContent = 'JPG, PNG, WEBP and other image formats';
+                setStatus('');
+                return;
+            }
+
+            if (!file.type.startsWith('image/')) {
+                selectedPreview.hidden = true;
+                fileNameDisplay.textContent = file.name;
+                setStatus('Please choose a valid image file.', 'error');
+                return;
+            }
+
+            selectedFile = file;
+            previewUrl = URL.createObjectURL(file);
+            previewImage.src = previewUrl;
+            selectedFileName.textContent = file.name;
+            fileNameDisplay.textContent = file.name;
+            selectedPreview.hidden = false;
+            detectButton.disabled = false;
+            setStatus('Your image is ready to analyze.');
+        }
+
+        fileInput.addEventListener('change', () => chooseFile(fileInput.files[0]));
+
+        fileDropzone.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            fileDropzone.classList.add('is-dragging');
+        });
+
+        fileDropzone.addEventListener('dragleave', (event) => {
+            if (!fileDropzone.contains(event.relatedTarget)) {
+                fileDropzone.classList.remove('is-dragging');
+            }
+        });
+
+        fileDropzone.addEventListener('drop', (event) => {
+            event.preventDefault();
+            fileDropzone.classList.remove('is-dragging');
+            chooseFile(event.dataTransfer.files[0]);
+        });
+
+        detectionForm.addEventListener('submit', uploadImage);
+
+        async function uploadImage(event) {
+            event.preventDefault();
+            if (!selectedFile) {
+                setStatus('Choose an image before starting the screening.', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            detectButton.disabled = true;
+            detectButton.textContent = 'Analyzing…';
+            setStatus('Analyzing your image. This may take a moment.');
+
+            try {
+                const response = await fetch('/detectImage', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'The image could not be analyzed.');
+                }
+
+                outputImage.src = data.image;
+                resultSection.hidden = false;
+
+                if (data.labels.length === 0) {
+                    const message = document.createElement('p');
+                    message.className = 'empty-result';
+                    message.textContent = 'No cassava leaf or disease class was detected. Try a clearer photo focused on a single leaf.';
+                    labels.replaceChildren(message);
+                } else {
+                    const heading = document.createElement('h3');
+                    heading.textContent = 'Detected labels';
+                    const list = document.createElement('ul');
+
+                    for (const label of data.labels) {
+                        const item = document.createElement('li');
+                        const name = document.createElement('h3');
+                        name.textContent = `${label[0]} (${label[1]})`;
+
+                        const confidence = document.createElement('p');
+                        confidence.textContent = `Confidence: ${(Number(label[3]) * 100).toFixed(1)}%`;
+
+                        const treatment = document.createElement('p');
+                        const treatmentLabel = document.createElement('strong');
+                        treatmentLabel.textContent = 'วิธีการรักษา:';
+                        treatment.append(treatmentLabel, ` ${label[2]}`);
+
+                        item.append(name, confidence, treatment);
+                        list.append(item);
+                    }
+
+                    labels.replaceChildren(heading, list);
+                }
+                setStatus('Screening complete. Review the result below.', 'success');
+            } catch (error) {
+                console.error('Cassava image screening failed.', error);
+                setStatus(
+                    error instanceof TypeError
+                        ? 'Could not reach the detection service. Check your connection and try again.'
+                        : error.message,
+                    'error'
+                );
+            } finally {
+                detectButton.disabled = !selectedFile;
+                detectButton.textContent = 'Analyze image';
+            }
+        }
+    </script>
+</body>
+</html>

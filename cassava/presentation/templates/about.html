@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8FAF9">
+    <title>About | Cassava AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="/Home">Cassava AI</a>
+            <ul class="nav-links">
+                <li><a href="/Home">Home</a></li>
+                <li><a href="/Detect">Detect Image</a></li>
+                <li><a href="/About" aria-current="page">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">Cassava disease screening</p>
+            <h1 id="page-title">AI-assisted insights for cassava leaves</h1>
+            <p class="hero-copy">
+                A project exploring YOLO-based image analysis to help identify common cassava leaf disease classes.
+            </p>
+            <ul class="class-list" aria-label="Model classes">
+                <li>CBB</li>
+                <li>CMD</li>
+                <li>CBSD</li>
+                <li>CGM</li>
+                <li>Healthy</li>
+            </ul>
+        </section>
+
+        <div class="content-grid">
+            <section class="card" aria-labelledby="abstract-title">
+                <span class="section-label">Project summary · EN</span>
+                <h2 id="abstract-title">Abstract</h2>
+                <p>
+                    This project applies artificial intelligence to cassava disease analysis. Its objective is to develop
+                    a YOLO model for cassava disease detection and study its effectiveness, using Google Colab and
+                    Roboflow during development.
+                </p>
+                <ol class="findings">
+                    <li>The model classifies five categories: CBB, CMD, CBSD, CGM, and Healthy.</li>
+                    <li>The original project reports high effectiveness for cassava disease monitoring.</li>
+                </ol>
+            </section>
+
+            <section class="card" lang="th" aria-labelledby="abstract-th-title">
+                <span class="section-label">สรุปโครงการ · TH</span>
+                <h2 id="abstract-th-title">บทคัดย่อ</h2>
+                <p>
+                    โครงการนี้ประยุกต์ใช้ปัญญาประดิษฐ์เพื่อวิเคราะห์โรคมันสำปะหลัง โดยมีวัตถุประสงค์เพื่อพัฒนาโมเดล YOLO
+                    สำหรับตรวจสอบโรคจากภาพใบมันสำปะหลัง และศึกษาประสิทธิภาพของโมเดล โดยใช้ Google Colab และ Roboflow
+                    ในการพัฒนา
+                </p>
+                <ol class="findings">
+                    <li>โมเดลจำแนกได้ 5 คลาส ได้แก่ CBB, CMD, CBSD, CGM และ Healthy</li>
+                    <li>รายงานโครงการเดิมระบุว่าประสิทธิภาพในการติดตามโรคอยู่ในระดับมาก</li>
+                </ol>
+            </section>
+
+            <section class="card card-wide background-card" aria-labelledby="background-title">
+                <span class="section-label">Why this project</span>
+                <h2 id="background-title">Background</h2>
+                <p>
+                    Cassava production can be affected by changing weather conditions and disease outbreaks. Identifying
+                    disease from leaf symptoms is challenging, while artificial intelligence is increasingly used to
+                    analyze images in agriculture. This project explores deep learning as an accessible way to screen
+                    cassava leaves.
+                </p>
+                <p lang="th">
+                    การผลิตมันสำปะหลังได้รับผลกระทบจากสภาพอากาศและการระบาดของโรค การสังเกตอาการจากใบอาจทำได้ยาก
+                    ขณะเดียวกันปัญญาประดิษฐ์ถูกนำมาใช้วิเคราะห์ภาพในภาคการเกษตรมากขึ้น
+                    โครงการนี้จึงศึกษาแนวทางใช้ Deep Learning เพื่อช่วยคัดกรองภาพใบมันสำปะหลัง
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><a class="brand" href="/Home">Cassava AI</a><p>Clearer cassava leaf insights for learning and field screening.</p></div>
+            <div class="footer-column"><h2>Explore</h2><a href="/Home">Home</a><a href="/About">About the project</a><a href="/Detect">AI screening</a></div>
+            <div class="footer-column"><h2>Field guides</h2><a href="/Healthy">Healthy</a><a href="/CBSD">CBSD</a><a href="/CGM">CGM</a><a href="/CMD">CMD</a><a href="/CBB">CBB</a></div>
+            <div class="footer-column footer-action"><h2>Have a leaf photo?</h2><p>Try the AI-assisted screening flow.</p><a class="footer-cta" href="/Detect">Detect an image <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="footer-bottom"><span>© Cassava AI</span><span>EN · TH</span></div>
+    </footer>
+</body>
+</html>

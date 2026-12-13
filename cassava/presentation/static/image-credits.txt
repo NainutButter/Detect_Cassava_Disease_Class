@@ -1,0 +1,27 @@
+Cassava AI image credits
+
+The following locally hosted images are resized versions of images from Wikimedia Commons:
+
+- "Cassava farm showing the leaves" by Officialben48, CC BY 4.0.
+  Source: https://commons.wikimedia.org/wiki/File:Cassava_farm_showing_the_leaves.jpg
+  License: https://creativecommons.org/licenses/by/4.0/
+- "Cultivated Cassava Shrub" by Paul The Writer, CC0.
+  Source: https://commons.wikimedia.org/wiki/File:Cultivated_Cassava_Shrub.jpg
+  License: https://creativecommons.org/publicdomain/zero/1.0/
+- "Distribution of cassava brown streak disease (CBSD) symptoms on cassava" by Phillip Abidrabo, CC BY-SA 3.0.
+  Source: https://commons.wikimedia.org/wiki/File:Distribution_of_cassava_brown_streak_disease_(CBSD)_symptoms_on_cassava.JPG
+  License: https://creativecommons.org/licenses/by-sa/3.0/
+- "Manihot esculenta flowers" by Ton Rulkens, CC BY-SA 2.0. The source description notes cassava mosaic symptoms on the leaves.
+  Source: https://commons.wikimedia.org/wiki/File:Manihot_esculenta_flowers.jpg
+  License: https://creativecommons.org/licenses/by-sa/2.0/
+
+The Wikimedia Commons images above were resized to 960 pixels wide for web display.
+
+The following disease symptom images are hosted locally from these sources:
+
+- "CASSAVA GREENMITE PLANT DAMAGE SYMPTOMS" by Jonathan Mkumbira / IITA, CC BY-SA.
+  Source: https://ckan.madiphs.org/dataset/ca2dcff8-ad6d-40b8-b7cc-ec1953979def/resource/a45895e3-996c-4bbe-9d3c-fd93834def48
+  License: http://www.opendefinition.org/licenses/cc-by-sa
+- Figure 1 from "A comparison of ImageJ and machine learning based image analysis methods to measure cassava bacterial blight disease severity" by Kiona Elliott, Jeffrey C. Berry, Hobin Kim, and Rebecca S. Bart (2022), CC BY 4.0.
+  Source: https://doi.org/10.1186/s13007-022-00906-x
+  License: https://creativecommons.org/licenses/by/4.0/

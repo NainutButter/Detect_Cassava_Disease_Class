@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8FAF9">
+    <title>Home | Cassava AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="/Home">Cassava AI</a>
+            <ul class="nav-links">
+                <li><a href="/Home" aria-current="page">Home</a></li>
+                <li><a href="/Detect">Detect Image</a></li>
+                <li><a href="/About">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">Cassava health · field guide</p>
+            <h1 id="page-title">A clearer view of cassava health.</h1>
+            <p class="hero-copy">
+                Explore common leaf conditions and use AI-assisted image screening to support better-informed field decisions.
+            </p>
+            <ul class="hero-actions">
+                <li><a class="button" href="/Detect">Screen a leaf <span aria-hidden="true">→</span></a></li>
+                <li><a class="button button-secondary" href="/About">How this project works</a></li>
+            </ul>
+            <ul class="home-stats" aria-label="Project highlights">
+                <li><strong>05</strong><span>model classes</span></li>
+                <li><strong>EN · TH</strong><span>bilingual field information</span></li>
+                <li><strong>AI</strong><span>image-assisted screening</span></li>
+            </ul>
+        </section>
+
+        <section class="home-categories" aria-labelledby="categories-title">
+            <div class="category-heading">
+                <div>
+                    <span class="section-label">Field guide</span>
+                    <h2 id="categories-title">Explore cassava conditions</h2>
+                    <p>Five classes, clear visual references, and practical information in one place.</p>
+                </div>
+                <span class="class-count"><strong>05</strong> classes</span>
+            </div>
+
+            <div class="condition-grid">
+                <article class="condition-card">
+                    <a class="condition-image" href="/Healthy" aria-label="View Healthy Cassava Leaf guide">
+                        <img src="https://img2.pic.in.th/pic/Healthy9.jpg" alt="Healthy cassava leaf" loading="lazy" decoding="async">
+                        <span class="condition-code">HEALTHY</span>
+                    </a>
+                    <div class="condition-body">
+                        <div class="condition-type"><span class="condition-dot is-healthy"></span>Healthy plant</div>
+                        <h3>Healthy Cassava Leaf</h3>
+                        <p class="condition-summary">Learn the signs of healthy growth and what to look for in the field.</p>
+                        <details class="condition-details">
+                            <summary>Read class details <span lang="th">· อ่านรายละเอียด</span></summary>
+                            <p>Healthy cassava leaves are green and free from spots or discoloration. Maintaining healthy leaves is crucial for the optimal growth of the cassava plant.</p>
+                            <p lang="th">ใบมันสำปะหลังที่แข็งแรงจะมีสีเขียวและปราศจากจุดด่างหรือการเปลี่ยนสี การรักษาใบที่แข็งแรงเป็นสิ่งสำคัญสำหรับการเจริญเติบโตที่ดีของต้นมันสำปะหลัง</p>
+                        </details>
+                        <a class="condition-link" href="/Healthy">Open field guide <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="condition-card">
+                    <a class="condition-image" href="/CBSD" aria-label="View Cassava Brown Streak Disease guide">
+                        <img src="https://img2.pic.in.th/pic/CBSD9.jpg" alt="Cassava brown streak disease" loading="lazy" decoding="async">
+                        <span class="condition-code">CBSD</span>
+                    </a>
+                    <div class="condition-body">
+                        <div class="condition-type"><span class="condition-dot"></span>Viral disease</div>
+                        <h3>Cassava Brown Streak Disease</h3>
+                        <p class="condition-summary">Learn about streak symptoms, root impact, and early management.</p>
+                        <details class="condition-details">
+                            <summary>Read class details <span lang="th">· อ่านรายละเอียด</span></summary>
+                            <p>CBSD causes yellow streaks and wounds on leaves and tuberous roots, leading to reduced yield and quality. Control strategies include using disease-free planting materials and early detection.</p>
+                            <p lang="th">โรคแผลขีดสีน้ำตาลทําให้เกิดริ้วสีเหลืองและแผลบนใบและรากหัวใต้ดินทําให้ผลผลิตและคุณภาพลดลง กลยุทธ์การควบคุมรวมถึงการใช้วัสดุปลูกที่ปราศจากโรคและการตรวจหาตั้งแต่เนิ่นๆ</p>
+                        </details>
+                        <a class="condition-link" href="/CBSD">Open field guide <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="condition-card">
+                    <a class="condition-image" href="/CGM" aria-label="View Cassava Green Mite guide">
+                        <img src="https://img2.pic.in.th/pic/CGM5.jpg" alt="Cassava green mite" loading="lazy" decoding="async">
+                        <span class="condition-code">CGM</span>
+                    </a>
+                    <div class="condition-body">
+                        <div class="condition-type"><span class="condition-dot"></span>Pest pressure</div>
+                        <h3>Cassava Green Mite</h3>
+                        <p class="condition-summary">Spot early signs of mite damage and understand its effect on leaves.</p>
+                        <details class="condition-details">
+                            <summary>Read class details <span lang="th">· อ่านรายละเอียด</span></summary>
+                            <p>CGM infestation leads to yellowing of leaves and reduces photosynthetic activity. It affects cassava plants by sucking sap from the leaves.</p>
+                            <p lang="th">โรคไรเขียวมันสำปะหลังทำให้ใบเปลี่ยนเป็นสีเหลืองและลดความสามารถในการสังเคราะห์แสง มันมีผลกระทบต่อพืชโดยการดูดกินน้ำเลี้ยงจากใบ</p>
+                        </details>
+                        <a class="condition-link" href="/CGM">Open field guide <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="condition-card">
+                    <a class="condition-image" href="/CMD" aria-label="View Cassava Mosaic Disease guide">
+                        <img src="https://img2.pic.in.th/pic/CMD1.jpg" alt="Cassava mosaic disease" loading="lazy" decoding="async">
+                        <span class="condition-code">CMD</span>
+                    </a>
+                    <div class="condition-body">
+                        <div class="condition-type"><span class="condition-dot"></span>Viral disease</div>
+                        <h3>Cassava Mosaic Disease</h3>
+                        <p class="condition-summary">Understand mosaic patterns, stunting, and prevention approaches.</p>
+                        <details class="condition-details">
+                            <summary>Read class details <span lang="th">· อ่านรายละเอียด</span></summary>
+                            <p>CMD causes mosaic patterns on leaves, stunting, and malformed tuberous roots. It is spread by whiteflies and affects cassava production severely. Disease management involves resistant varieties and vector control.</p>
+                            <p lang="th">โรคใบจุดบนมันสำปะหลังทําให้เกิดลวดลายโมเสคบนใบ รากแคระแกร็น และรากหัวใต้ดินผิดรูป แพร่กระจายโดยแมลงหวี่ขาวและส่งผลกระทบต่อการผลิตมันสําปะหลังอย่างรุนแรง การจัดการโรคเกี่ยวข้องกับพันธุ์ต้านทานและการควบคุมพาหะ</p>
+                        </details>
+                        <a class="condition-link" href="/CMD">Open field guide <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="condition-card">
+                    <a class="condition-image" href="/CBB" aria-label="View Cassava Bacterial Blight guide">
+                        <img src="https://img2.pic.in.th/pic/CBB8.jpg" alt="Cassava bacterial blight" loading="lazy" decoding="async">
+                        <span class="condition-code">CBB</span>
+                    </a>
+                    <div class="condition-body">
+                        <div class="condition-type"><span class="condition-dot"></span>Bacterial disease</div>
+                        <h3>Cassava Bacterial Blight</h3>
+                        <p class="condition-summary">Explore angular leaf spots, yellow halos, and practical management.</p>
+                        <details class="condition-details">
+                            <summary>Read class details <span lang="th">· อ่านรายละเอียด</span></summary>
+                            <p>CBB causes angular leaf spots with yellow halos and can lead to defoliation and reduced yield. Management strategies include using disease-free planting materials and cultural practices.</p>
+                            <p lang="th">โรคใบไหม้ของมันสำปะหลังทำให้เกิดจุดบนใบที่มีเส้นขอบเหลืองและสามารถทำให้ใบร่วงลงและผลผลิตลดลง กลยุทธ์ในการจัดการรวมถึงการใช้วัสดุปลูกที่ปลอดโรคและการปฏิบัติทางวัฒนธรรม</p>
+                        </details>
+                        <a class="condition-link" href="/CBB">Open field guide <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <aside class="condition-cta">
+                    <span class="cta-mark" aria-hidden="true">✳</span>
+                    <span class="cta-kicker">AI-assisted screening</span>
+                    <h3>A second look for your field observations.</h3>
+                    <p>Upload a clear leaf photo to review an AI-assisted result and related guidance.</p>
+                    <a class="button" href="/Detect">Start a leaf check <span aria-hidden="true">→</span></a>
+                    <span class="cta-footnote">For guidance only · not a substitute for expert diagnosis</span>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a class="brand" href="/Home">Cassava AI</a>
+                <p>Clearer cassava leaf insights for learning and field screening.</p>
+            </div>
+            <div class="footer-column">
+                <h2>Explore</h2>
+                <a href="/Home">Home</a>
+                <a href="/About">About the project</a>
+            </div>
+            <div class="footer-column">
+                <h2>Field guides</h2>
+                <a href="/Healthy">Healthy</a>
+                <a href="/CBSD">CBSD</a>
+                <a href="/CGM">CGM</a>
+                <a href="/CMD">CMD</a>
+                <a href="/CBB">CBB</a>
+            </div>
+            <div class="footer-column footer-action">
+                <h2>Have a leaf photo?</h2>
+                <p>Try the AI-assisted screening flow.</p>
+                <a class="footer-cta" href="/Detect">Detect an image <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© Cassava AI</span>
+            <span>EN · TH</span>
+        </div>
+    </footer>
+</body>
+</html>

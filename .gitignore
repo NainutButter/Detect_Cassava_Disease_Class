@@ -1,0 +1,19 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets and editor settings
+.env
+.env.*
+!.env.example
+.vscode/
+
+# YOLOv5 outputs
+yolov5/runs/
+yolov5/weights/
